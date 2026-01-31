@@ -1,47 +1,117 @@
-# MapUp - Analytics Dashboard Assessment
+# EV Analytics Dashboard
 
-## Overview
+A professional, responsive analytics dashboard for visualizing Electric Vehicle population data with glassmorphism design aesthetics.
 
-The objective of this assessment is to analyze the provided Electric Vehicle (EV) population data and create a frontend dashboard that visualizes key insights about the dataset. This repository contains the necessary data and instructions for you to demonstrate your analytical and dashboard creation skills. Feel free to use any tech stack you want to create the dashboard.
+## 📁 Project Structure
 
-### We encourage the use of AI and LLM tools for this assessment! However, you must understand what you're building and be able to explain your implementation decisions.
+```
+ev-dashboard/
+├── public/
+│   ├── data/                    # CSV data files
+│   └── logo.png                 # Application logo
+├── src/
+│   ├── components/
+│   │   ├── charts/              # Chart components
+│   │   │   ├── AdoptionTrendChart.jsx
+│   │   │   ├── DistributionChart.jsx
+│   │   │   ├── TopMakesChart.jsx
+│   │   │   ├── ChartTooltip.jsx
+│   │   │   └── index.js
+│   │   ├── common/              # Reusable components
+│   │   │   ├── DataTable.jsx
+│   │   │   ├── StatsCard.jsx
+│   │   │   └── index.js
+│   │   └── layout/              # Layout components
+│   │       ├── Header.jsx
+│   │       ├── Sidebar.jsx
+│   │       ├── MainLayout.jsx
+│   │       └── layout.css
+│   ├── pages/                   # Page components
+│   │   └── Dashboard.jsx
+│   ├── hooks/                   # Custom React hooks
+│   │   └── useEVData.js
+│   ├── constants/               # Application constants
+│   │   └── index.js
+│   ├── utils/                   # Utility functions
+│   │   ├── formatters.js
+│   │   └── index.js
+│   ├── App.jsx                  # Main app component
+│   ├── App.css
+│   ├── index.css                # Global styles
+│   └── main.jsx                 # Entry point
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-## Dataset
+## 🏗️ Architecture Principles
 
-The Electric Vehicle Population dataset is available in the [Electric Vehicle Population Data (CSV)](./data-to-visualize/Electric_Vehicle_Population_Data.csv) within this repository, for more information about the dataset visit [kaggle dataset](https://www.kaggle.com/datasets/willianoliveiragibin/electric-vehicle-population).
+### Component Organization
+- **`/components/charts`**: Isolated chart components using Recharts
+- **`/components/common`**: Reusable UI components (tables, cards, etc.)
+- **`/components/layout`**: Layout structure components
+- **`/pages`**: Page-level components that compose smaller components
+- **`/hooks`**: Custom React hooks for data fetching and state management
+- **`/constants`**: Centralized constants and configuration
+- **`/utils`**: Pure utility functions for formatting, calculations, etc.
 
-**Note:** We've reduced the dataset in the repository to keep the data size small in the frontend bundle.
+### Design Patterns
+- **Component Composition**: Small, focused components composed into larger features
+- **Separation of Concerns**: Business logic separated from presentation
+- **Single Responsibility**: Each component has one clear purpose
+- **DRY Principle**: Reusable components and utilities to avoid duplication
 
-## Tasks
+## 🚀 Getting Started
 
-### Dashboard Creation:
+### Prerequisites
+- Node.js (v16 or higher)
+- npm or yarn
 
-- Create a frontend dashboard that presents key insights from the dataset.
-- Design the dashboard to effectively communicate important metrics and visualizations.
-- Include visual representations such as charts, graphs, or tables to showcase trends and relationships in the data.
-- Ensure the dashboard is user-friendly and intuitive for exploring the dataset.
+### Installation
+```bash
+npm install
+```
 
-### Deployment:
+### Development
+```bash
+npm run dev
+```
 
-- Deploy your frontend dashboard to a hosting platform of your choice.
-- Make sure the dashboard is publicly accessible.
+### Build
+```bash
+npm run build
+```
 
-## Evaluation Criteria
+## 🎨 Features
 
-Your submission will be evaluated based on:
+- **Glassmorphism UI**: Modern, aesthetic design with blur effects
+- **Responsive Layout**: Mobile-first design that works on all devices
+- **Interactive Charts**: Dynamic visualizations using Recharts
+- **Data Table**: Sortable, searchable, paginated table with 50,000+ records
+- **Performance Optimized**: Lazy loading, memoization, and efficient rendering
 
-- **Analytical Depth:** The depth of your analysis and insights derived from the dataset.
-- **Dashboard Design:** Clarity, aesthetics, and usability of the frontend dashboard.
-- **Insightfulness:** Effectiveness in conveying key insights about electric vehicles.
+## 🛠️ Tech Stack
 
-## Submission Guidelines
+- **React 18**: UI library
+- **Vite**: Build tool and dev server
+- **Recharts**: Charting library
+- **Lucide React**: Icon library
+- **PapaParse**: CSV parsing
+- **CSS Variables**: Theme management
 
-- Fork this repository to your GitHub account.
-- Complete your analysis and create the frontend dashboard.
-- Deploy the dashboard to a hosting platform.
-- Update this [README.md](README.md) file with the URL to your live dashboard.
-- **Repository Access:** Keep your repository private to avoid visibility by other candidates. Add the following email addresses as collaborators to the repository, these are our internal emails and will be evaluating your assessment:
-  - vedantp@mapup.ai
-  - ajayap@mapup.ai
-  - atharvd@mapup.ai
-- Finally, please fill out the google form that you received via email to submit the assessment for review.
+## 📝 Code Standards
+
+- **ES6+ JavaScript**: Modern syntax and features
+- **Functional Components**: React hooks-based components
+- **PropTypes/TypeScript**: Type safety (can be added)
+- **Modular CSS**: Component-scoped and global styles
+- **Consistent Naming**: camelCase for variables, PascalCase for components
+
+## 🔧 Scalability Considerations
+
+1. **Modular Structure**: Easy to add new features without affecting existing code
+2. **Index Files**: Simplified imports and better tree-shaking
+3. **Lazy Loading**: Code splitting for better performance
+4. **Utility Functions**: Centralized logic for easy maintenance
+5. **Constants**: Single source of truth for configuration
+6. **Custom Hooks**: Reusable data fetching and state logic
